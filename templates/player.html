@@ -1,11 +1,10 @@
 ﻿{% extends 'base.html' %}
-{% load format_school %}
-{% load get_school %}
+{% load cbb_filters %}
 
 {% block title %}{{ player.name }} | CBBStats{% endblock %}
 
 {% block content %}
-<h1>{{ player.name }} | <a href="/schools/{{player.team_id|get_school}}">{{ player.team_id|get_school|format_school }}</a></h1>
+<h1>{{ player.name }} | <a href="{% url 'school_page' school=player.team_id|get_school %}">{{ player.team_id|get_school|format_school }}</a></h1>
 <table>
     <thead>
         <tr>

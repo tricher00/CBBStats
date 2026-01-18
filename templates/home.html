@@ -1,5 +1,5 @@
 ﻿{% extends 'base.html' %}
-{% load format_school %}
+{% load cbb_filters %}
 
 {% block title %}Today's Games | CBBStats{% endblock %}
 
@@ -16,8 +16,8 @@
     {% for game in games %}
     {% if "/women" not in game.away.name and "/women" not in game.home.name %}
     <tr>
-      <td><a href="/schools/{{game.away.name|remove_gender}}">{{ game.away.name|format_school }}</a></td>
-      <td><a href="/schools/{{game.home.name|remove_gender}}">{{ game.home.name|format_school }}</a></td>
+      <td><a href="{% url 'school_page' school=game.away.name|remove_gender %}">{{ game.away.name|format_school }}</a></td>
+      <td><a href="{% url 'school_page' school=game.home.name|remove_gender %}">{{ game.home.name|format_school }}</a></td>
     </tr>
     {% endif %}
     {% endfor %}
