@@ -57,12 +57,12 @@ def getPlayerId(playerName, team = None):
             teams = [x[0] for x in temp]
             for y in teams:
                 print("- {}".format(y))
-            team = raw_input()
+            team = input()
             team = team.lower()
             team = team.replace(' ', '-')
             while team not in teams:
                 print("Please enter a valid team name")
-                team = raw_input()
+                team = input()
                 team = team.lower()
                 team = team.replace(' ', '-')
         elif len(temp) == 1:
