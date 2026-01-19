@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
 from django.http import HttpResponse
 from datetime import datetime
 from .models import Team
@@ -15,19 +15,19 @@ def home(request):
     return render(request, 'home.html', {'games': getGames(date)})
 
 def school_page(request, school):
-    team = Team.objects.get(name=school)
+    team = get_object_or_404(Team, name=school)
     players = Player.objects.filter(team_id=team.id)
     stats = [PlayerStats(x) for x in players]
     return render(request, 'school.html', {'team': team, 'players': stats})
     
 def player_page(request, player_id):
-    player = Player.objects.get(id=player_id)
+    player = get_object_or_404(Player, id=player_id)
     stats = PlayerStats(player)
     lines = GameLine.objects.filter(player_id=player.id)
     return render(request, 'player.html', {'player': player, 'stats': stats, 'lines': lines})
     
 def conference_page(request, conference):
-    conf = Conference.objects.get(abbrv=conference)
+    conf = get_object_or_404(Conference, abbrv=conference)
     teams = Team.objects.filter(conference=conf.abbrv).order_by('-conf_wins', '-wins')
     return render(request, 'conference.html', {'conference': conf, 'teams': teams})
     
